@@ -3,538 +3,1944 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zaa Service — Reverse 1999</title>
+  <title>Zaa Joki Reverse 1999 — Jasa Joki Aman, Manual &amp; Promo Opening</title>
+  <meta name="description" content="Zaa Joki Reverse: 1999 — Layanan joki 100% manual, wajib login Email game (non-Google), laporan screenshot Before &amp; After, dan promo opening terjangkau. Order via WA 089602679903.">
+  <meta name="theme-color" content="#120f0c">
+
+  <!-- Google Fonts nuansa editorial arsip vintage (fallback font lokal tetap rapi saat offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — REVERSE: 1999 DARK VINTAGE ARCHIVE
+       Ubah variabel di sini jika ingin mengganti palet (misal versi terang).
+       ===================================================================== */
     :root {
-      --bg: #0b0d13;
-      --surface: #131620;
-      --surface-hover: #191d2b;
-      --border: #232838;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --gt-accent: #f59e0b;      /* Emas/Amber untuk Guardian Tales */
-      --r1999-accent: #10b981;   /* Hijau Vintage untuk Reverse 1999 */
-      --vroid-accent: #38bdf8;   /* Biru Cyan untuk 3D VRoid */
-      --wa-color: #22c55e;
+      --bg-deep: #110e0b;
+      --bg-base: #15120f;
+      --bg-glow: #271f18;
+      --surface: #1d1814;
+      --surface-alt: #221c17;
+      --surface-open: #26201a;
+      --surface-hover: #2a231c;
+
+      --border: rgba(201, 162, 94, 0.24);
+      --border-soft: rgba(201, 162, 94, 0.14);
+      --border-strong: rgba(201, 162, 94, 0.56);
+
+      --gold: #c9a25e;
+      --gold-bright: #e5c687;
+      --gold-dim: #9e7d45;
+      --accent: #a64637;        /* Terracotta / The Storm */
+      --accent-soft: rgba(166, 70, 55, 0.18);
+      --safe: #6ca37b;          /* Hijau lembut indikator aman */
+      --wa-green: #25d366;
+
+      --text-main: #f3ead8;     /* Parchment cream */
+      --text-body: #d6c9b2;
+      --text-muted: #ae9f88;
+      --ink-dark: #16110c;
+
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.48);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.32);
+
+      --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+      --container: 1080px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    /* =====================================================================
+       2. RESET & BASE LAYOUT
+       ===================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-bottom: 90px;
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-body);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(166, 70, 55, 0.14), transparent 38%),
+        radial-gradient(circle at 86% 22%, rgba(201, 162, 94, 0.1), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(201, 162, 94, 0.06), transparent 50%),
+        linear-gradient(180deg, #16120e 0%, #110e0b 45%, #14100d 100%);
+      background-attachment: fixed;
+      overflow-x: clip;
     }
 
-    .container { max-width: 880px; margin: 0 auto; padding: 0 18px; }
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
 
-    /* Topbar */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 1.25rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+      scroll-margin-top: 76px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-kicker {
+      display: inline-flex;
       align-items: center;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .brand { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; color: #fff; }
-    .brand span { color: var(--vroid-accent); }
-    .socials a { color: var(--muted); text-decoration: none; margin-left: 14px; transition: color 0.2s; }
-    .socials a:hover { color: #fff; }
-
-    /* Hero */
-    .hero { padding: 44px 0 32px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .badge {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
+      gap: 0.55rem;
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 99px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
-    .hero h1 {
-      font-size: clamp(26px, 4vw, 36px);
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 14px;
-      letter-spacing: -0.5px;
-    }
-    .hero p { color: var(--muted); max-width: 620px; margin-bottom: 24px; font-size: 15px; }
 
-    /* Card & Table */
-    .card {
+    .section-kicker::before,
+    .section-kicker::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    .section-title {
+      margin: 0 0 0.7rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .section-desc {
+      position: relative;
+      margin: 0 auto;
+      padding-bottom: 1.25rem;
+      font-size: clamp(0.92rem, 1.6vw, 1rem);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-desc::after {
+      content: '◆';
+      position: absolute;
+      left: 50%;
+      bottom: -0.58em;
+      transform: translateX(-50%);
+      padding: 0 0.65rem;
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: var(--bg-deep);
+    }
+
+    /* Tombol reusable */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.74rem 1.45rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      color: var(--ink-dark);
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+      border: 1px solid var(--gold-bright);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.46);
+    }
+
+    .btn-outline {
+      color: var(--gold-bright);
+      background: rgba(201, 162, 94, 0.06);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: rgba(201, 162, 94, 0.14);
+      border-color: var(--gold-bright);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* =====================================================================
+       3. STICKY NAVIGATION
+       ===================================================================== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 14, 11, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      padding-block: 0.55rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      color: var(--gold-bright);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text-body);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .nav-cta {
+      min-height: 40px;
+      padding: 0.5rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    /* =====================================================================
+       4. HERO HEADER (ARCHIVE COVER)
+       ===================================================================== */
+    .hero {
+      position: relative;
+      padding: 3.75rem 0 3.25rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-roman {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(5.5rem, 22vw, 17rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(201, 162, 94, 0.035);
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-panel {
+      position: relative;
+      padding: 3rem 2.25rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(166, 70, 55, 0.16), transparent 56%),
+        linear-gradient(170deg, rgba(39, 31, 24, 0.9) 0%, rgba(21, 18, 15, 0.94) 68%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border: 1px solid var(--border-soft);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .hero-emblem {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.15rem;
+      color: var(--gold-bright);
+      filter: drop-shadow(0 0 18px rgba(201, 162, 94, 0.25));
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.1rem;
+      padding: 0.36rem 0.95rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: var(--accent-soft);
+      border: 1px solid rgba(166, 70, 55, 0.65);
+      border-radius: 999px;
+    }
+
+    .hero-badge::before {
+      content: '✦';
+      font-size: 0.72rem;
+      color: var(--gold-bright);
+    }
+
+    .hero h1 {
+      margin: 0 auto 0.95rem;
+      max-width: 740px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.4vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold-bright);
+    }
+
+    .hero-lead {
+      margin: 0 auto 1.85rem;
+      max-width: 620px;
+      font-size: clamp(0.95rem, 1.8vw, 1.06rem);
+      color: var(--text-body);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      list-style: none;
+      margin: 0;
+      padding: 1.35rem 0 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-strip li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.42rem 0.82rem;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* =====================================================================
+       5. PRICELIST PROMO
+       ===================================================================== */
+    .sub-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0 0 1.25rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sub-heading::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      background: var(--accent);
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .sub-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-strong), transparent);
+    }
+
+    .sub-heading-spaced {
+      margin-top: 3rem;
+    }
+
+    .grid-packages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 1.6rem 1.35rem 1.35rem;
+      background: linear-gradient(180deg, var(--surface-alt) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-top: 3px solid rgba(201, 162, 94, 0.4);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+    }
+
+    .price-card.is-featured {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(166, 70, 55, 0.16), transparent 55%),
+        linear-gradient(180deg, #282018 0%, #1c1712 100%);
+      border-color: var(--border-strong);
+      border-top: 3px solid var(--gold-bright);
+    }
+
+    .card-ribbon {
+      position: absolute;
+      top: -11px;
+      right: 14px;
+      padding: 0.22rem 0.72rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-ribbon.is-terracotta {
+      color: var(--text-main);
+      background: linear-gradient(135deg, #c25543, var(--accent));
+      border: 1px solid rgba(229, 198, 135, 0.5);
+    }
+
+    .card-name {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+    }
+
+    .card-period {
+      margin: 0 0 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .price-box {
+      padding: 0.85rem 0;
+      margin-bottom: 1rem;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .price-old {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-now {
+      display: block;
+      margin-top: 0.1rem;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--gold-bright);
+    }
+
+    .price-note {
+      display: block;
+      margin-top: 0.28rem;
+      font-size: 0.76rem;
+      color: #e4c69a;
+    }
+
+    .feature-list {
+      flex: 1;
+      list-style: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-body);
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .feature-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 0.04em;
+      font-size: 0.68rem;
+      color: var(--gold);
+    }
+
+    /* Layanan Endgame & Satuan */
+    .grid-endgame {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      padding: 1.3rem 1.25rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-left: 3px solid rgba(201, 162, 94, 0.45);
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
-    .card-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .card-title h3 { font-size: 16px; font-weight: 700; }
-    .card-title span { font-size: 12px; color: var(--muted); }
 
-    table { width: 100%; border-collapse: collapse; }
-    td {
-      padding: 12px 6px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-      vertical-align: middle;
+    .mini-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      border-left-color: var(--gold-bright);
     }
-    .item-desc { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-    td.price {
-      text-align: right;
-      font-weight: 800;
-      white-space: nowrap;
-      padding-right: 14px;
-      width: 95px;
-    }
-    .price-gt { color: var(--gt-accent); }
-    .price-r1999 { color: var(--r1999-accent); }
 
-    td.action { text-align: right; width: 82px; }
-    .btn-order {
-      display: inline-block;
-      background: var(--wa-color);
-      color: #052e16;
+    .mini-card h4 {
+      margin: 0 0 0.3rem;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 12px;
-      padding: 7px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: opacity 0.2s;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
     }
-    .btn-order:hover { opacity: 0.88; }
 
-    /* Custom Order & S&K */
-    .cta-box {
-      background: linear-gradient(135deg, #161b28 0%, #111827 100%);
+    .mini-card p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .mini-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .mini-price-old {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .mini-price-now {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.46rem 0.82rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--gold-bright);
+      background: rgba(201, 162, 94, 0.08);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      background: var(--gold);
+      color: var(--ink-dark);
+    }
+
+    .addon-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.75rem;
+      padding: 1.15rem 1.4rem;
+      background: linear-gradient(90deg, rgba(166, 70, 55, 0.14), rgba(201, 162, 94, 0.09));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .addon-banner strong {
+      color: var(--gold-bright);
+    }
+
+    /* =====================================================================
+       6. S&K & PROTOKOL KEAMANAN EMAIL
+       ===================================================================== */
+    .security-spotlight {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.75rem;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(166, 70, 55, 0.14), transparent 52%),
+        linear-gradient(155deg, var(--bg-glow) 0%, var(--surface) 75%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    .security-spotlight::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border: 1px solid var(--border-soft);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .spotlight-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+      padding: 0.25rem 0.72rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(166, 70, 55, 0.24);
+      border: 1px solid rgba(201, 162, 94, 0.45);
+      border-radius: 999px;
+    }
+
+    .security-spotlight h3 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .security-spotlight p {
+      margin: 0 0 0.85rem;
+      font-size: 0.91rem;
+      color: var(--text-body);
+    }
+
+    .security-spotlight strong {
+      color: var(--gold-bright);
+    }
+
+    .bind-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.25rem 1.35rem;
+      background: rgba(17, 14, 11, 0.62);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      text-align: center;
-      margin-bottom: 32px;
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-sm);
     }
-    .cta-box h3 { font-size: 20px; margin-bottom: 8px; }
-    .cta-box p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .btn-cta {
+
+    .bind-box h4 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .bind-steps {
+      margin: 0 0 0.9rem;
+      padding-left: 1.15rem;
+      font-size: 0.84rem;
+      color: var(--text-body);
+    }
+
+    .bind-steps li {
+      margin-bottom: 0.42rem;
+    }
+
+    .bind-path {
       display: inline-block;
-      background: var(--vroid-accent);
-      color: #082f49;
-      font-weight: 800;
-      padding: 12px 24px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 14px;
+      margin-top: 0.2rem;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(201, 162, 94, 0.1);
+      border: 1px solid var(--border);
+      border-radius: 3px;
     }
 
-    /* Footer */
-    footer {
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .term-card {
+      padding: 1.35rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .term-card:hover {
+      background: var(--surface-open);
+      border-color: var(--border-strong);
+    }
+
+    .term-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 0.7rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      background: rgba(201, 162, 94, 0.08);
+    }
+
+    .term-card h4 {
+      margin: 0 0 0.45rem;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .term-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+    }
+
+    .term-card strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       7. ALUR ORDER SINGKAT (4 LANGKAH)
+       ===================================================================== */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 1.25rem 1.15rem;
       text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--border);
-      padding-top: 24px;
+      background: rgba(29, 24, 20, 0.82);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
     }
 
-    /* Floating WA */
-    .floating-wa {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--wa-color);
-      color: #052e16;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 12px 20px;
-      border-radius: 99px;
+    .flow-step span {
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .flow-step h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .flow-step p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       8. FAQ ACCORDION
+       ===================================================================== */
+    .zaa-faq {
+      --zaa-bg-base: #15120f;
+      --zaa-bg-glow: #271f18;
+      --zaa-surface: #1d1814;
+      --zaa-surface-open: #241e18;
+      --zaa-surface-hover: #26201a;
+      --zaa-border: rgba(201, 162, 94, 0.24);
+      --zaa-border-strong: rgba(201, 162, 94, 0.58);
+      --zaa-gold: #c9a25e;
+      --zaa-gold-bright: #e5c687;
+      --zaa-accent: #a64637;
+      --zaa-text-main: #f3ead8;
+      --zaa-text-body: #d6c9b2;
+      --zaa-text-muted: #ae9f88;
+      --zaa-cta-ink: #16110c;
+
+      position: relative;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 2.75rem 2.25rem 2.4rem;
+      color: var(--zaa-text-main);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(166, 70, 55, 0.12), transparent 46%),
+        radial-gradient(circle at 88% 100%, rgba(201, 162, 94, 0.1), transparent 48%),
+        linear-gradient(165deg, var(--zaa-bg-glow) 0%, var(--zaa-bg-base) 58%);
+      border: 1px solid var(--zaa-border-strong);
+      border-radius: 6px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .zaa-faq::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 162, 94, 0.14);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .zaa-faq h2 {
+      position: relative;
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--zaa-gold-bright);
+    }
+
+    .zaa-faq-subtitle {
+      position: relative;
+      margin: 0 auto 2rem;
+      max-width: 540px;
+      padding-bottom: 1.35rem;
+      font-size: clamp(0.9rem, 1.6vw, 0.98rem);
+      line-height: 1.6;
+      text-align: center;
+      color: var(--zaa-text-muted);
+      border-bottom: 1px solid var(--zaa-border);
+    }
+
+    .zaa-faq-subtitle::after {
+      content: '◆';
+      position: absolute;
+      left: 50%;
+      bottom: -0.58em;
+      transform: translateX(-50%);
+      padding: 0 0.6rem;
+      font-size: 0.72rem;
+      color: var(--zaa-gold);
+      background: var(--zaa-bg-base);
+    }
+
+    .zaa-faq-cat {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 1.85rem 0 0.85rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.84rem, 1.6vw, 0.95rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--zaa-gold);
+    }
+
+    .zaa-faq-cat::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      background: var(--zaa-accent);
+      border: 1px solid var(--zaa-gold);
+      transform: rotate(45deg);
+    }
+
+    .zaa-faq-cat::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--zaa-border-strong), transparent);
+    }
+
+    .zaa-faq details {
+      position: relative;
+      margin-bottom: 0.65rem;
+      background: var(--zaa-surface);
+      border: 1px solid var(--zaa-border);
+      border-left: 3px solid rgba(201, 162, 94, 0.3);
+      border-radius: 4px;
+      transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .zaa-faq details:hover {
+      background: var(--zaa-surface-hover);
+      border-color: rgba(201, 162, 94, 0.42);
+    }
+
+    .zaa-faq details[open] {
+      background: var(--zaa-surface-open);
+      border-color: var(--zaa-border-strong);
+      border-left-color: var(--zaa-gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+    }
+
+    .zaa-faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 52px;
+      padding: 0.95rem 1.2rem;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      font-size: clamp(0.92rem, 1.6vw, 0.98rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--zaa-text-main);
+      transition: color 0.2s ease;
+    }
+
+    .zaa-faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .zaa-faq summary::marker {
+      content: '';
+    }
+
+    .zaa-faq summary:hover {
+      color: var(--zaa-gold-bright);
+    }
+
+    .zaa-faq summary::after {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--zaa-gold);
+      border: 1px solid var(--zaa-border-strong);
+      border-radius: 50%;
+      transition: transform 0.25s ease, background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .zaa-faq details[open] summary {
+      color: var(--zaa-gold-bright);
+      border-bottom: 1px dashed rgba(201, 162, 94, 0.22);
+    }
+
+    .zaa-faq details[open] summary::after {
+      transform: rotate(45deg);
+      background: var(--zaa-accent);
+      border-color: var(--zaa-gold);
+      color: var(--zaa-text-main);
+    }
+
+    .zaa-faq details > p {
+      margin: 0;
+      padding: 0.95rem 1.25rem 1.15rem;
+      font-size: clamp(0.88rem, 1.5vw, 0.94rem);
+      line-height: 1.72;
+      color: var(--zaa-text-body);
+    }
+
+    .zaa-faq details[open] > p {
+      animation: zaaFaqReveal 0.26s ease-out;
+    }
+
+    .zaa-faq details strong {
+      color: var(--zaa-gold-bright);
+      font-weight: 600;
+    }
+
+    .zaa-faq details em {
+      color: #e6d8be;
+      font-style: italic;
+    }
+
+    .zaa-faq-cta {
+      position: relative;
+      margin-top: 2.25rem;
+      padding: 1.65rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(201, 162, 94, 0.08) 0%, rgba(166, 70, 55, 0.1) 100%);
+      border: 1px solid var(--zaa-border-strong);
+      border-radius: 4px;
+    }
+
+    .zaa-faq-cta p {
+      margin: 0 0 1rem;
+      font-size: clamp(0.9rem, 1.5vw, 0.98rem);
+      color: var(--zaa-text-main);
+    }
+
+    .zaa-faq-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.78rem 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      z-index: 99;
+      color: var(--zaa-cta-ink);
+      background: linear-gradient(135deg, var(--zaa-gold-bright) 0%, var(--zaa-gold) 100%);
+      border: 1px solid var(--zaa-gold-bright);
+      border-radius: 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .zaa-faq-cta a:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    @keyframes zaaFaqReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       9. FOOTER & TOMBOL FLOATING WHATSAPP
+       ===================================================================== */
+    .site-footer {
+      padding: 2.5rem 0 5.5rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: rgba(14, 11, 8, 0.92);
+    }
+
+    .footer-brand {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .footer-contact {
+      margin: 0 0 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .footer-contact a {
+      color: var(--gold-bright);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted var(--border-strong);
+    }
+
+    .footer-note {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #0e1e13;
+      background: linear-gradient(135deg, #43e67c 0%, var(--wa-green) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 32px rgba(37, 211, 102, 0.28);
+    }
+
+    .wa-float svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       10. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 980px) {
+      .grid-packages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-endgame,
+      .terms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .security-spotlight {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 2.25rem 0 2.5rem;
+      }
+
+      .hero-panel {
+        padding: 2.25rem 1.25rem 2rem;
+      }
+
+      .section {
+        padding: 3.25rem 0;
+      }
     }
 
     @media (max-width: 600px) {
-      .showcase-grid { grid-template-columns: 1fr; }
-      .showcase-item img { height: 150px; }
+      .grid-packages,
+      .grid-endgame,
+      .terms-grid,
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .security-spotlight {
+        padding: 1.4rem 1.15rem;
+      }
+
+      .addon-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .addon-banner .btn {
+        width: 100%;
+      }
+
+      .zaa-faq {
+        padding: 1.85rem 1.05rem 1.55rem;
+        border-radius: 4px;
+      }
+
+      .zaa-faq::before {
+        inset: 5px;
+      }
+
+      .zaa-faq-subtitle {
+        margin-bottom: 1.45rem;
+        padding-bottom: 1.1rem;
+      }
+
+      .zaa-faq-cat {
+        margin-top: 1.45rem;
+        letter-spacing: 0.08em;
+      }
+
+      .zaa-faq summary {
+        padding: 0.85rem 0.95rem;
+        gap: 0.75rem;
+      }
+
+      .zaa-faq summary::after {
+        width: 24px;
+        height: 24px;
+        font-size: 1.05rem;
+      }
+
+      .zaa-faq details > p {
+        padding: 0.85rem 0.95rem 1rem;
+      }
+
+      .zaa-faq-cta {
+        padding: 1.25rem 1rem;
+      }
+
+      .zaa-faq-cta a {
+        width: 100%;
+        padding: 0.8rem 1rem;
+      }
+
+      .wa-float {
+        right: 14px;
+        bottom: 14px;
+        padding: 0.72rem 0.95rem;
+        font-size: 0.8rem;
+      }
     }
 
-    /* Search Bar */
-.search-wrapper {
-  margin-bottom: 32px;
-  position: sticky;
-  top: 12px;
-  z-index: 50;
-}
-.search-box {
-  position: relative;
-  display: flex;
-  align-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0 14px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.2s;
-}
-.search-box:focus-within {
-  border-color: var(--vroid-accent);
-}
-.search-icon {
-  color: var(--muted);
-  flex-shrink: 0;
-}
-#search-input {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 14px;
-  padding: 14px 12px;
-  outline: none;
-}
-#search-input::placeholder {
-  color: var(--muted);
-}
-#clear-search {
-  display: none;
-  background: var(--border);
-  color: var(--text);
-  border: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-#clear-search:hover {
-  background: #334155;
-}
+    /* Aksesibilitas: kurangi animasi bila user mengaktifkan reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-/* Pesan Kosong */
-.no-results {
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: 14px;
-  padding: 32px 20px;
-  text-align: center;
-  margin-bottom: 32px;
-}
-.no-results p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 14px;
-}
-.no-results span {
-  color: #fff;
-  font-weight: 700;
-}
+      .btn,
+      .price-card,
+      .mini-card,
+      .term-card,
+      .wa-float,
+      .zaa-faq details,
+      .zaa-faq summary,
+      .zaa-faq summary::after,
+      .zaa-faq-cta a {
+        transition: none;
+      }
 
+      .zaa-faq details[open] > p {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- TOPBAR -->
-    <div class="topbar">
-      <div class="brand">Zaa<span>Store</span></div>
-      <div class="socials">
-        <a href="https://wa.me/6289602679903" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://tiktok.com/@nizareditz20" target="_blank" rel="noopener">TikTok</a>
-      </div>
+  <!-- ======================= NAVIGASI ATAS ======================= -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Beranda Zaa Joki Reverse 1999">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2"/>
+          <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.75"/>
+          <line x1="32" y1="7" x2="32" y2="12" stroke="currentColor" stroke-width="2"/>
+          <line x1="32" y1="52" x2="32" y2="57" stroke="currentColor" stroke-width="2"/>
+          <line x1="7" y1="32" x2="12" y2="32" stroke="currentColor" stroke-width="2"/>
+          <line x1="52" y1="32" x2="57" y2="32" stroke="currentColor" stroke-width="2"/>
+          <line x1="32" y1="32" x2="21" y2="23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="32" y1="32" x2="43" y2="19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="2.8" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">ZAA JOKI</span>
+          <span class="brand-sub">Reverse: 1999</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="#pricelist">Pricelist Promo</a></li>
+          <li><a href="#keamanan">Keamanan &amp; S&amp;K</a></li>
+          <li><a href="#alur">Alur Order</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary nav-cta"
+         href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%2C%20saya%20mau%20tanya-tanya%20tentang%20joki."
+         target="_blank" rel="noopener">
+        Order WA
+      </a>
     </div>
+  </header>
 
-    <!-- HERO -->
-    <header class="hero">
-      <div class="badges">
-        <span class="badge">pengerjaan 100% Manual &amp; Aman</span>
-        <span class="badge">Fast Respon</span>
-      </div>
-      <h1>Joki Reverse 1999</h1>
-      <p>Tinggal pilih paket layanan di bawah, klik tombol pesan, dan langsung terhubung ke WhatsApp dengan format order otomatis.</p>
+  <main id="top">
+    <!-- ======================= HERO HEADER ======================= -->
+    <section class="hero">
+      <div class="hero-roman" aria-hidden="true">MCMXCIX</div>
+      <div class="container">
+        <div class="hero-panel">
+          <!-- Ornamen Jam Saku / Astrolabe Vintage -->
+          <svg class="hero-emblem" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="48" cy="48" r="41" stroke="currentColor" stroke-width="1.5" opacity="0.9"/>
+            <circle cx="48" cy="48" r="34" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+            <circle cx="48" cy="48" r="22" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+            <polygon points="48,14 51,21 58,21 52.5,25.5 54.5,32 48,28 41.5,32 43.5,25.5 38,21 45,21" fill="currentColor" opacity="0.22"/>
+            <line x1="48" y1="3" x2="48" y2="12" stroke="currentColor" stroke-width="2"/>
+            <line x1="48" y1="84" x2="48" y2="93" stroke="currentColor" stroke-width="2"/>
+            <line x1="3" y1="48" x2="12" y2="48" stroke="currentColor" stroke-width="2"/>
+            <line x1="84" y1="48" x2="93" y2="48" stroke="currentColor" stroke-width="2"/>
+            <line x1="48" y1="48" x2="31" y2="35" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="48" y1="48" x2="67" y2="29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="48" cy="48" r="3.6" fill="currentColor"/>
+            <path d="M40 7L48 2L56 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
 
-    <!-- KOLOM PENCARIAN -->
-<div class="search-wrapper">
-  <div class="search-box">
-    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="11" cy="11" r="8"></circle>
-      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-    </svg>
-    <input 
-      type="text" 
-      id="search-input" 
-      placeholder="Cari layanan... (contoh: World 10, Limbo, Rawat Akun, Hair)" 
-      autocomplete="off"
-    >
-    <button type="button" id="clear-search" aria-label="Hapus pencarian">&times;</button>
-  </div>
-</div>
+          <div class="hero-badge">Promo Opening — Slot Terbatas</div>
 
-<!-- PESAN JIKA LAYANAN TIDAK DITEMUKAN -->
-<div id="no-results" class="no-results" style="display: none;">
-  <p>Layanan "<span id="search-keyword"></span>" tidak ditemukan di daftar.</p>
-  <a class="btn-order" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20saya%20mau%20tanya%20custom%20order%20untuk%20layanan%20yang%20tidak%20ada%20di%20web" target="_blank" rel="noopener">
-    Tanyakan Custom Order via WA
-  </a>
-</div>
+          <h1>
+            Arsip Jasa Joki
+            <span>Zaa Joki Reverse: 1999</span>
+          </h1>
 
-    <!-- ==================== 2. REVERSE: 1999 ==================== -->
-    <section id="reverse-1999" class="section">
-      <div class="section-header">
-        <h2><span class="dot" style="background: var(--r1999-accent);"></span> Joki Reverse: 1999</h2>
-        <p>Main Story, Event, Limbo &amp; Rawat Akun Harian</p>
-      </div>
+          <p class="hero-lead">
+            Akun tetap terawat rapi setiap hari tanpa khawatir <em>Clear Drop</em> terpakai.
+            Pengerjaan 100% manual, wajib login <strong>Email game (non-Google)</strong> demi privasi Anda,
+            lengkap dengan laporan screenshot <em>Before &amp; After</em>.
+          </p>
 
-      <div class="card">
-        <div class="card-title">
-          <h3>Story &amp; Event</h3>
-          <span>Main chapter &amp; limited event</span>
+          <div class="hero-actions">
+            <a class="btn btn-primary"
+               href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20Joki%20Reverse%201999%2C%20saya%20mau%20order%20promo%20opening."
+               target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              Order via WA (089602679903)
+            </a>
+            <a class="btn btn-outline" href="#pricelist">Lihat Pricelist Promo</a>
+          </div>
+
+          <ul class="trust-strip" aria-label="Jaminan Layanan">
+            <li><span class="trust-dot" aria-hidden="true"></span>100% Manual &amp; Anti-Cheat</li>
+            <li><span class="trust-dot" aria-hidden="true"></span>Wajib Email Game (Non-Google)</li>
+            <li><span class="trust-dot" aria-hidden="true"></span>SS Before &amp; After Tiap Selesai</li>
+            <li><span class="trust-dot" aria-hidden="true"></span>Garansi Ganti Hari / Refund</li>
+          </ul>
         </div>
-        <table>
-          <tr>
-            <td>Main Story <span class="item-desc">Per chapter (Normal &amp; Hard)</span></td>
-            <td class="price price-r1999">10k</td>
-            <td class="action"><a class="btn-order" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20mau%20order%20Joki%20Main%20Story%20Reverse%201999%20(10k)" target="_blank">Pesan</a></td>
-          </tr>
-          <tr>
-            <td>Event Story + Shop Clear <span class="item-desc">Selesaikan stage event &amp; farming currency toko</span></td>
-            <td class="price price-r1999">20k</td>
-            <td class="action"><a class="btn-order" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20mau%20order%20Joki%20Event%20(20k)" target="_blank">Pesan</a></td>
-          </tr>
-          <tr>
-            <td>Artificial Somnambulism / Limbo <span class="item-desc">Full clear sesuai kapasitas resonansi karakter</span></td>
-            <td class="price price-r1999">30k</td>
-            <td class="action"><a class="btn-order" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20mau%20order%20Joki%20Limbo%20(30k)" target="_blank">Pesan</a></td>
-          </tr>
-        </table>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <h3>Rawat Akun </h3>
-          <span>Farming resource, psychube &amp; wilderness</span>
-        </div>
-        <table>
-          <tr>
-            <td>Rawat Akun 1 Minggu <span class="item-desc">Habiskan stamina buat daily &amp; weekly task</span></td>
-            <td class="price price-r1999">14k</td>
-            <td class="action"><a class="btn-order" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20mau%20order%20Rawat%20Akun%20R1999%201%20Minggu%20(14k)" target="_blank">Pesan</a></td>
-          </tr>
-          <tr>
-            <td>Rawat Akun 1 Bulan <span class="item-desc">Full 30 hari + Pneuma Analysis &amp; Jukebox mission</span></td>
-            <td class="price price-r1999">60k</td>
-            <td class="action"><a class="btn-order" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20mau%20order%20Rawat%20Akun%20R1999%201%20Bulan%20(60k)" target="_blank">Pesan</a></td>
-          </tr>
-        </table>
       </div>
     </section>
 
-    <!-- CUSTOM ORDER CTA -->
-    <div class="cta-box">
-      <h3>Butuh Request Khusus?</h3>
-      <p>Mau joki stage tertentu atau ingin rawat akun berbulan bulan? Bisa chat melalui WhatsApp dulu ya</p>
-      <a class="btn-cta" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20saya%20mau%20tanya%20custom%20order" target="_blank" rel="noopener">
-        CHAT KONSULTASI / CUSTOM ORDER
-      </a>
+    <!-- ======================= PRICELIST PROMO ======================= -->
+    <section id="pricelist" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Arsip Tarif Promo Opening</p>
+          <h2 class="section-title">Pricelist Joki Reverse: 1999</h2>
+          <p class="section-desc">
+            Harga spesial pelanggan pertama untuk pengumpulan testimoni awal. Standar keamanan, ketepatan waktu, dan perlindungan aset tetap 100% penuh.
+          </p>
+        </div>
+
+        <h3 class="sub-heading">Paket Rawat Akun</h3>
+        <div class="grid-packages">
+          <!-- Daily -->
+          <article class="price-card">
+            <h4 class="card-name">Daily</h4>
+            <p class="card-period">Durasi 1 Hari</p>
+            <div class="price-box">
+              <span class="price-old">Rp 4.000</span>
+              <span class="price-now">Rp 2.500</span>
+              <span class="price-note">Lunas di awal</span>
+            </div>
+            <ul class="feature-list">
+              <li>Bakar Cellular Activity</li>
+              <li>Klaim Wilderness (Dust, Sharpodonty, Bond)</li>
+              <li>2x Pneuma Analysis</li>
+              <li>Daily Activity 100% + SS Before/After</li>
+            </ul>
+            <a class="btn btn-outline btn-full"
+               href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Rawat%20Akun%20Daily%20(Rp%202.500)."
+               target="_blank" rel="noopener">
+              Pesan Daily
+            </a>
+          </article>
+
+          <!-- Weekly (Featured) -->
+          <article class="price-card is-featured">
+            <span class="card-ribbon">Paling Laris</span>
+            <h4 class="card-name">Weekly</h4>
+            <p class="card-period">Durasi 7 Hari Penuh</p>
+            <div class="price-box">
+              <span class="price-old">Rp 20.000</span>
+              <span class="price-now">Rp 15.000</span>
+              <span class="price-note">Tersedia opsi DP 50%</span>
+            </div>
+            <ul class="feature-list">
+              <li>Semua layanan Daily selama 7 hari</li>
+              <li>Weekly Activity 100% &amp; klaim Roaring Jukebox</li>
+              <li>Bonus: <strong>Free 1x Clear Limbo / Mane</strong></li>
+              <li>Laporan SS harian rapi di WhatsApp</li>
+            </ul>
+            <a class="btn btn-primary btn-full"
+               href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Paket%20Weekly%207%20Hari%20(Rp%2015.000)."
+               target="_blank" rel="noopener">
+              Pesan Weekly
+            </a>
+          </article>
+
+          <!-- Monthly -->
+          <article class="price-card">
+            <h4 class="card-name">Monthly</h4>
+            <p class="card-period">Durasi 30 Hari Penuh</p>
+            <div class="price-box">
+              <span class="price-old">Rp 70.000</span>
+              <span class="price-now">Rp 50.000</span>
+              <span class="price-note">Tersedia opsi DP 50%</span>
+            </div>
+            <ul class="feature-list">
+              <li>Semua layanan Daily &amp; Weekly 30 hari</li>
+              <li>Klaim hadiah mail &amp; web event rutin</li>
+              <li>Roaring Jukebox tetap terpantau</li>
+              <li>Laporan SS harian + jaminan ganti hari</li>
+            </ul>
+            <a class="btn btn-outline btn-full"
+               href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Paket%20Monthly%2030%20Hari%20(Rp%2050.000)."
+               target="_blank" rel="noopener">
+              Pesan Monthly
+            </a>
+          </article>
+
+          <!-- Full Patch (Best Value) -->
+          <article class="price-card is-featured">
+            <span class="card-ribbon is-terracotta">Best Value</span>
+            <h4 class="card-name">Full Patch</h4>
+            <p class="card-period">All-In 1 Siklus (30–42 Hari)</p>
+            <div class="price-box">
+              <span class="price-old">Rp 100.000</span>
+              <span class="price-now">Rp 70.000</span>
+              <span class="price-note">Tersedia opsi DP 50%</span>
+            </div>
+            <ul class="feature-list">
+              <li>Rawat akun penuh 1 siklus patch</li>
+              <li>Clear Event Patch &amp; kuras Event Shop</li>
+              <li>Clear Limbo / Lucidscape (sesuai roster)</li>
+              <li>Laporan SS rutin &amp; prioritas slot</li>
+            </ul>
+            <a class="btn btn-primary btn-full"
+               href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Paket%20Full%20Patch%20All-In%20(Rp%2070.000)."
+               target="_blank" rel="noopener">
+              Pesan Full Patch
+            </a>
+          </article>
+        </div>
+
+        <h3 class="sub-heading sub-heading-spaced">Endgame, Event &amp; Satuan</h3>
+        <div class="grid-endgame">
+          <article class="mini-card">
+            <div>
+              <h4>Limbo / Lucidscape</h4>
+              <p>Artificial Somnambulism full star (Limbo I–VI / Lucidscape) sesuai roster akun. Bisa juga eceran Rp 2.500/stage.</p>
+            </div>
+            <div class="mini-footer">
+              <div>
+                <span class="mini-price-old">Rp 15.000 – Rp 30.000</span>
+                <span class="mini-price-now">Rp 12.000 / reset</span>
+              </div>
+              <a class="mini-btn"
+                 href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Limbo%20%2F%20Lucidscape%20(Rp%2012.000)."
+                 target="_blank" rel="noopener">Order WA</a>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <div>
+              <h4>Mane's Bulletin</h4>
+              <p>Raid Boss hingga target skor SSS / klaim hadiah utama. Ambil paket <strong>3 Boss sekaligus hanya Rp 20.000</strong>.</p>
+            </div>
+            <div class="mini-footer">
+              <div>
+                <span class="mini-price-old">Rp 10.000 – Rp 20.000</span>
+                <span class="mini-price-now">Rp 8.000 / boss</span>
+              </div>
+              <a class="mini-btn"
+                 href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Mane%27s%20Bulletin%20SSS."
+                 target="_blank" rel="noopener">Order WA</a>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <div>
+              <h4>Event Patch</h4>
+              <p>Clear Story Event (Normal &amp; Hard/Crisis), kuras Event Shop, serta UTTU / Phototaxis sesuai jadwal patch.</p>
+            </div>
+            <div class="mini-footer">
+              <div>
+                <span class="mini-price-old">Rp 20.000 – Rp 40.000</span>
+                <span class="mini-price-now">Rp 18.000 / event</span>
+              </div>
+              <a class="mini-btn"
+                 href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Event%20Patch%20(Rp%2018.000)."
+                 target="_blank" rel="noopener">Order WA</a>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <div>
+              <h4>Reveries in the Rain</h4>
+              <p>Push kedalaman (<em>Depths / Voiceless</em>) menyesuaikan kapasitas karakter &amp; build. Wajib cek roster dulu.</p>
+            </div>
+            <div class="mini-footer">
+              <div>
+                <span class="mini-price-old">Rp 20.000 – Rp 50.000</span>
+                <span class="mini-price-now">Mulai Rp 15.000</span>
+              </div>
+              <a class="mini-btn"
+                 href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20cek%20roster%20untuk%20Reveries%20in%20the%20Rain."
+                 target="_blank" rel="noopener">Cek Roster</a>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <div>
+              <h4>Main Story / Anecdote</h4>
+              <p>Clear 1 chapter penuh (Normal + Hard, mode <em>skip</em>) agar Anda tetap bisa membaca ceritanya kapan saja.</p>
+            </div>
+            <div class="mini-footer">
+              <div>
+                <span class="mini-price-old">Rp 10.000 – Rp 20.000</span>
+                <span class="mini-price-now">Rp 8.000 / chapter</span>
+              </div>
+              <a class="mini-btn"
+                 href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Main%20Story%20%2F%20Anecdote%20(Rp%208.000%2Fchapter)."
+                 target="_blank" rel="noopener">Order WA</a>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <div>
+              <h4>Build 1 Karakter</h4>
+              <p>Farming material hingga Insight 3, Level 60, Resonance 10 menggunakan stok Picrasma Candy milik akun (atas izin).</p>
+            </div>
+            <div class="mini-footer">
+              <div>
+                <span class="mini-price-old">Rp 15.000 – Rp 30.000</span>
+                <span class="mini-price-now">Rp 12.000 / char</span>
+              </div>
+              <a class="mini-btn"
+                 href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order%20Build%20Karakter%20(Rp%2012.000%2Fchar)."
+                 target="_blank" rel="noopener">Order WA</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="addon-banner">
+          <div>
+            <strong>Add-On Hemat (Khusus Pembeli Daily / Weekly):</strong>
+            Tambah <strong>Rp 5.000</strong> sekalian clear Limbo/Lucidscape, atau tambah <strong>Rp 10.000</strong> sekalian beresin Event Patch.
+          </div>
+          <a class="btn btn-outline"
+             href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20tanya-tanya%20%2F%20cek%20roster%20gratis."
+             target="_blank" rel="noopener">
+            Cek Roster Gratis
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= KEAMANAN EMAIL & S&K ======================= -->
+    <section id="keamanan" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Protokol Privasi &amp; Ketentuan</p>
+          <h2 class="section-title">Keamanan Login Email &amp; S&amp;K</h2>
+          <p class="section-desc">
+            Setiap aturan disusun untuk melindungi privasi akun pribadi Anda dan menjamin transparansi penuh sejak login pertama hingga logout bersih.
+          </p>
+        </div>
+
+        <!-- Sorotan Utama: Wajib Login Email -->
+        <div class="security-spotlight">
+          <div>
+            <span class="spotlight-label">★ Wajib Non-Google</span>
+            <h3>Kenapa Harus Login Email Game, Bukan Akun Google?</h3>
+            <p>
+              Demi menjaga privasi data pribadi Anda (Gmail, Google Drive, kontak, dan layanan Google lainnya),
+              <strong>Zaa Joki Reverse: 1999 hanya menerima login menggunakan Email &amp; Password akun game</strong> yang sudah di-bind.
+            </p>
+            <p>
+              Untuk keamanan maksimal, kami sangat menyarankan Anda membuat <strong>password sementara</strong> selama masa pengerjaan,
+              lalu langsung menggantinya kembali segera setelah order kami nyatakan selesai dan di-logout.
+            </p>
+          </div>
+
+          <div class="bind-box">
+            <h4>Panduan Cepat Bind Email</h4>
+            <ol class="bind-steps">
+              <li>Buka game <em>Reverse: 1999</em>, lalu masuk ke jalur:<br>
+                <span class="bind-path">Menu (4 garis kiri bawah) &rarr; Settings &rarr; Account &rarr; User Center</span>
+              </li>
+              <li>Tautkan alamat email Anda dan atur <strong>password sementara</strong> khusus selama dijoki.</li>
+              <li>Kirim email &amp; password sementara ke WhatsApp resmi <strong>089602679903</strong>.</li>
+            </ol>
+            <a class="mini-btn"
+               style="align-self: flex-start;"
+               href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20boleh%20bantu%20pandu%20cara%20bind%20email%20di%20akun%20saya%3F"
+               target="_blank" rel="noopener">
+              Butuh Bantuan Bind? Chat Admin
+            </a>
+          </div>
+        </div>
+
+        <!-- 6 Poin S&K -->
+        <div class="terms-grid">
+          <article class="term-card">
+            <span class="term-num">01</span>
+            <h4>Login Email &amp; Rahasia Data</h4>
+            <p>Hanya menerima Email &amp; Password game (non-Google). Data login dijamin <strong>100% rahasia</strong>, tidak pernah dibagikan ke pihak mana pun, dan langsung dihapus setelah selesai.</p>
+          </article>
+
+          <article class="term-card">
+            <span class="term-num">02</span>
+            <h4>100% Manual &amp; Anti-Banned</h4>
+            <p>Seluruh proses dikerjakan secara manual tanpa <strong>cheat, script, bot, mod</strong>, maupun aplikasi pihak ketiga apa pun.</p>
+          </article>
+
+          <article class="term-card">
+            <span class="term-num">03</span>
+            <h4>Aset Akun &amp; SS Before/After</h4>
+            <p>Laporan screenshot awal &amp; akhir selalu dikirim. <strong>Clear Drop, Unilog, Candy, Sharpodonty, Psychube, nickname, &amp; avatar</strong> tidak disentuh tanpa izin tertulis Anda.</p>
+          </article>
+
+          <article class="term-card">
+            <span class="term-num">04</span>
+            <h4>Anti-Tabrak Login &amp; Logout Bersih</h4>
+            <p>Mohon konfirmasi chat sebelum membuka game di jam pengerjaan agar tidak terjadi <em>force logout</em>. Setelah order tuntas, akun langsung <strong>di-logout bersih</strong>.</p>
+          </article>
+
+          <article class="term-card">
+            <span class="term-num">05</span>
+            <h4>Wajib Cek Roster (Endgame)</h4>
+            <p>Khusus pesanan <strong>Limbo/Lucidscape, Mane's Bulletin, Reveries, &amp; Event Hard</strong>, wajib mengirim screenshot roster terlebih dahulu agar target dipastikan realistis.</p>
+          </article>
+
+          <article class="term-card">
+            <span class="term-num">06</span>
+            <h4>Garansi, Refund &amp; Opsi DP 50%</h4>
+            <p>Terlewat karena kelalaian kami diganti <strong>1 hari gratis/keterlambatan</strong>. Gagal target pada akun layak berlaku <strong>refund penuh/proporsional</strong>. Weekly, Monthly, &amp; Full Patch bisa <strong>DP 50%</strong>.</p>
+          </article>
+        </div>
+
+        <!-- ======================= ALUR ORDER SINGKAT ======================= -->
+        <div id="alur" style="scroll-margin-top: 76px; padding-top: 2.5rem;">
+          <h3 class="sub-heading">Alur Pemesanan Singkat</h3>
+          <div class="flow-grid">
+            <div class="flow-step">
+              <span>Langkah I</span>
+              <h4>Chat &amp; Cek Roster</h4>
+              <p>Pilih paket via WA, pastikan akun sudah bind Email, dan kirim SS roster bila order Endgame.</p>
+            </div>
+            <div class="flow-step">
+              <span>Langkah II</span>
+              <h4>Bayar / DP 50%</h4>
+              <p>Konfirmasi jadwal pengerjaan, transfer lunas atau DP 50%, lalu kirim Email &amp; password sementara.</p>
+            </div>
+            <div class="flow-step">
+              <span>Langkah III</span>
+              <h4>Eksekusi &amp; Laporan</h4>
+              <p>Kami kirim SS Before saat mulai dan SS After setiap laporan harian maupun selesai target.</p>
+            </div>
+            <div class="flow-step">
+              <span>Langkah IV</span>
+              <h4>Logout &amp; Ganti Sandi</h4>
+              <p>Akun di-logout bersih, catatan login dihapus, dan Anda segera mengganti kembali ke password utama.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ACCORDION ======================= -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="zaa-faq">
+          <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          <p class="zaa-faq-subtitle">Masih ragu sebelum order? Cek jawaban singkat di bawah ini.</p>
+
+          <h3 class="zaa-faq-cat">Keamanan &amp; Privasi Akun</h3>
+
+          <details>
+            <summary>Apakah akun saya aman dan bebas risiko banned?</summary>
+            <p>Aman. Seluruh pengerjaan dilakukan <strong>100% manual</strong> tanpa cheat, bot, script, mod, maupun aplikasi pihak ketiga apa pun.</p>
+          </details>
+
+          <details>
+            <summary>Kenapa wajib login pakai Email game, bukan akun Google?</summary>
+            <p>Aturan ini untuk melindungi privasi Anda. Dengan login Email game, Anda tidak perlu membagikan akses Gmail, Google Drive, atau data pribadi lainnya yang terhubung ke akun Google.</p>
+          </details>
+
+          <details>
+            <summary>Akun saya masih login Google saja, bagaimana cara bind Email?</summary>
+            <p>Di dalam game, buka <strong>Menu (ikon garis 4 kiri bawah) &rarr; Settings &rarr; Account &rarr; User Center</strong>, lalu tautkan email dan buat password baru. Jika bingung, chat admin saja—nanti kami pandu.</p>
+          </details>
+
+          <details>
+            <summary>Apakah Clear Drop, Unilog, Picrasma Candy, atau karakter saya aman?</summary>
+            <p>Dijamin 100% aman. Kami tidak akan memakai Clear Drop, Unilog, Picrasma Candy, gacha, belanja shop, mengutak-atik Psychube, atau mengubah nickname/avatar tanpa izin tertulis Anda.</p>
+          </details>
+
+          <details>
+            <summary>Bagaimana jaminan data login tidak disalahgunakan setelah selesai?</summary>
+            <p>Gunakan <strong>password sementara</strong> selama masa pengerjaan. Setelah order selesai, akun langsung di-logout bersih dari perangkat kami dan catatan login segera dihapus. Anda bisa langsung mengganti password kembali.</p>
+          </details>
+
+          <h3 class="zaa-faq-cat">Proses &amp; Waktu Pengerjaan</h3>
+
+          <details>
+            <summary>Bagaimana cara saya memantau progres pengerjaan?</summary>
+            <p>Kami mengirim <strong>screenshot Before &amp; After</strong> (awal dan selesai, serta laporan harian untuk paket Rawat Akun) yang menampilkan Clear Drop, Unilog, Picrasma Candy, dan progres misi.</p>
+          </details>
+
+          <details>
+            <summary>Bolehkah saya tetap login untuk main sendiri saat masa joki?</summary>
+            <p>Boleh. Cukup kabari lewat WhatsApp sebelum membuka game di jam pengerjaan yang disepakati agar tidak terjadi tabrak login (<em>force logout</em>).</p>
+          </details>
+
+          <details>
+            <summary>Berapa lama estimasi pengerjaan pesanan?</summary>
+            <p>Paket Daily, Weekly, Monthly, dan Full Patch dikerjakan rutin di jam tetap setiap hari. Untuk Event, Main Story, Build Karakter, dan Endgame, estimasi diinformasikan sebelum bayar sesuai kondisi akun.</p>
+          </details>
+
+          <h3 class="zaa-faq-cat">Harga, Pembayaran &amp; Garansi</h3>
+
+          <details>
+            <summary>Apa syarat order konten Endgame (Limbo/Lucidscape, Mane's, Reveries)?</summary>
+            <p>Wajib mengirim screenshot daftar karakter (<em>roster</em>) terlebih dahulu sebelum transaksi agar target dipastikan realistis dan sesuai kapasitas akun.</p>
+          </details>
+
+          <details>
+            <summary>Apakah harus bayar lunas di awal? Bagaimana cara ordernya?</summary>
+            <p>Layanan satuan/harian lunas di awal, sedangkan paket <strong>Weekly, Monthly, dan Full Patch</strong> tersedia opsi <strong>DP 50%</strong>. Order resmi hanya via WhatsApp <strong>089602679903</strong>.</p>
+          </details>
+
+          <details>
+            <summary>Bagaimana jika jadwal terlewat atau target gagal tercapai?</summary>
+            <p>Jika terlewat karena kelalaian kami, diganti <strong>1 hari gratis per keterlambatan</strong>. Jika target gagal pada akun yang sudah dinyatakan memenuhi syarat roster, berlaku <strong>refund penuh/proporsional</strong>.</p>
+          </details>
+
+          <details>
+            <summary>Kenapa harga promo lebih murah dari harga pasar?</summary>
+            <p>Saat ini berlaku <strong>Promo Opening</strong> slot terbatas untuk pelanggan pertama dan pengumpulan testimoni awal. Standar keamanan dan pengerjaan tetap 100% penuh dan manual.</p>
+          </details>
+
+          <div class="zaa-faq-cta">
+            <p>Masih punya pertanyaan lain atau mau cek roster gratis?</p>
+            <a href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20tanya-tanya%20%2F%20cek%20roster%20gratis."
+               target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              Chat Admin via WhatsApp (089602679903)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">Zaa Joki Reverse: 1999</p>
+      <p class="footer-contact">
+        Admin Resmi WhatsApp:
+        <a href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20saya%20mau%20order."
+           target="_blank" rel="noopener">089602679903</a>
+      </p>
+      <p class="footer-note">
+        Layanan jasa joki independen berbasis komunitas. Tidak berafiliasi secara resmi dengan Bluepoch Co., Ltd.
+        maupun penerbit resmi <em>Reverse: 1999</em>. Pastikan Anda hanya bertransaksi melalui nomor admin resmi di atas.
+      </p>
     </div>
-    
-<section id="faq" class="zaa-faq">
-  <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
-  <p class="zaa-faq-subtitle">Masih ragu sebelum order? Cek jawaban singkat di bawah ini.</p>
+  </footer>
 
-  <h3 class="zaa-faq-cat">Keamanan &amp; Privasi Akun</h3>
-
-  <details>
-    <summary>Apakah akun saya aman dan bebas risiko banned?</summary>
-    <p>Aman. Seluruh pengerjaan dilakukan <strong>100% manual</strong> tanpa cheat, bot, script, mod, maupun aplikasi pihak ketiga apa pun.</p>
-  </details>
-
-  <details>
-    <summary>Kenapa wajib login pakai Email game, bukan akun Google?</summary>
-    <p>Aturan ini untuk melindungi privasi Anda. Dengan login Email game, Anda tidak perlu membagikan akses Gmail, Google Drive, atau data pribadi lainnya yang terhubung ke akun Google.</p>
-  </details>
-
-  <details>
-    <summary>Akun saya masih login Google saja, bagaimana cara bind Email?</summary>
-    <p>Di dalam game, buka <strong>Menu (ikon garis 4 kiri bawah) &rarr; Settings &rarr; Account &rarr; User Center</strong>, lalu tautkan email dan buat password baru. Jika bingung, chat admin saja—nanti kami pandu.</p>
-  </details>
-
-  <details>
-    <summary>Apakah Clear Drop, Unilog, Picrasma Candy, atau karakter saya aman?</summary>
-    <p>Dijamin 100% aman. Kami tidak akan memakai Clear Drop, Unilog, Picrasma Candy, gacha, belanja shop, mengutak-atik Psychube, atau mengubah nickname/avatar tanpa izin tertulis Anda.</p>
-  </details>
-
-  <details>
-    <summary>Bagaimana jaminan data login tidak disalahgunakan setelah selesai?</summary>
-    <p>Gunakan <strong>password sementara</strong> selama masa pengerjaan. Setelah order selesai, akun langsung di-logout bersih dari perangkat kami dan catatan login segera dihapus. Anda bisa langsung mengganti password kembali.</p>
-  </details>
-
-  <h3 class="zaa-faq-cat">Proses &amp; Waktu Pengerjaan</h3>
-
-  <details>
-    <summary>Bagaimana cara saya memantau progres pengerjaan?</summary>
-    <p>Kami mengirim <strong>screenshot Before &amp; After</strong> (awal dan selesai, serta laporan harian untuk paket Rawat Akun) yang menampilkan Clear Drop, Unilog, Picrasma Candy, dan progres misi.</p>
-  </details>
-
-  <details>
-    <summary>Bolehkah saya tetap login untuk main sendiri saat masa joki?</summary>
-    <p>Boleh. Cukup kabari lewat WhatsApp sebelum membuka game di jam pengerjaan yang disepakati agar tidak terjadi tabrak login (<em>force logout</em>).</p>
-  </details>
-
-  <details>
-    <summary>Berapa lama estimasi pengerjaan pesanan?</summary>
-    <p>Paket Daily, Weekly, Monthly, dan Full Patch dikerjakan rutin di jam tetap setiap hari. Untuk Event, Main Story, Build Karakter, dan Endgame, estimasi diinformasikan sebelum bayar sesuai kondisi akun.</p>
-  </details>
-
-  <h3 class="zaa-faq-cat">Harga, Pembayaran &amp; Garansi</h3>
-
-  <details>
-    <summary>Apa syarat order konten Endgame (Limbo/Lucidscape, Mane's, Reveries)?</summary>
-    <p>Wajib mengirim screenshot daftar karakter (<em>roster</em>) terlebih dahulu sebelum transaksi agar target dipastikan realistis dan sesuai kapasitas akun.</p>
-  </details>
-
-  <details>
-    <summary>Apakah harus bayar lunas di awal? Bagaimana cara ordernya?</summary>
-    <p>Layanan satuan/harian lunas di awal, sedangkan paket <strong>Weekly, Monthly, dan Full Patch</strong> tersedia opsi <strong>DP 50%</strong>. Order resmi hanya via WhatsApp <strong>089602679903</strong>.</p>
-  </details>
-
-  <details>
-    <summary>Bagaimana jika jadwal terlewat atau target gagal tercapai?</summary>
-    <p>Jika terlewat karena kelalaian kami, diganti <strong>1 hari gratis per keterlambatan</strong>. Jika target gagal pada akun yang sudah dinyatakan memenuhi syarat roster, berlaku <strong>refund penuh/proporsional</strong>.</p>
-  </details>
-
-  <details>
-    <summary>Kenapa harga promo lebih murah dari harga pasar?</summary>
-    <p>Saat ini berlaku <strong>Promo Opening</strong> slot terbatas untuk pelanggan pertama dan pengumpulan testimoni awal. Standar keamanan dan pengerjaan tetap 100% penuh dan manual.</p>
-  </details>
-
-  <div class="zaa-faq-cta">
-    <p>Masih punya pertanyaan lain atau mau cek roster gratis?</p>
-    <a href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20Joki%20Reverse%201999%2C%20saya%20mau%20tanya-tanya%20dulu%20nih." target="_blank" rel="noopener">
-      Chat Admin via WhatsApp (089602679903)
-    </a>
-  </div>
-</section>
-
-    <footer>
-      <p><strong>ZaaStore</strong> — Joki Game</p>
-      <p style="margin-top: 4px;">Pembayaran: QRIS · DANA · GoPay · Bank</p>
-    </footer>
-  </div>
-
-  <!-- FLOATING WHATSAPP -->
-  <a class="floating-wa" href="https://wa.me/6289602679903?text=Halo%20admin%2C%20saya%20mau%20order" target="_blank" rel="noopener">
-    Order via WhatsApp
+  <!-- ======================= TOMBOL FLOATING WHATSAPP ======================= -->
+  <a class="wa-float"
+     href="https://wa.me/6289602679903?text=Halo%20Admin%20Zaa%20Joki%20saya%20mau%20tanya-tanya."
+     target="_blank" rel="noopener"
+     aria-label="Order via WhatsApp 089602679903">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+    <span>WA 089602679903</span>
   </a>
 
-  <!-- SCRIPT SLIDER -->
-  <script>
-    let currentSlide = 0;
-    const slides = document.querySelectorAll('.slide');
-    const captionEl = document.getElementById('slide-caption');
-    const counterEl = document.getElementById('slide-counter');
-
-    function showSlide(index) {
-      slides.forEach(s => s.classList.remove('active'));
-      currentSlide = (index + slides.length) % slides.length;
-      slides[currentSlide].classList.add('active');
-      captionEl.textContent = slides[currentSlide].getAttribute('data-title');
-      counterEl.textContent = `0${currentSlide + 1} / 0${slides.length}`;
-    }
-
-    function changeSlide(step) {
-      showSlide(currentSlide + step);
-    }
-
-    setInterval(() => changeSlide(1), 5000);
-
-    const searchInput = document.getElementById('search-input');
-const clearBtn = document.getElementById('clear-search');
-const noResultsBox = document.getElementById('no-results');
-const searchKeywordEl = document.getElementById('search-keyword');
-const sections = document.querySelectorAll('.section');
-
-function filterServices() {
-  const query = searchInput.value.toLowerCase().trim();
-  clearBtn.style.display = query ? 'block' : 'none';
-
-  let totalVisibleItems = 0;
-
-  sections.forEach(section => {
-    const cards = section.querySelectorAll('.card');
-    let visibleCardsInSection = 0;
-
-    cards.forEach(card => {
-      const table = card.querySelector('table');
-
-      // Jika kartu berisi tabel harga
-      if (table) {
-        const rows = table.querySelectorAll('tr');
-        let visibleRowsInCard = 0;
-
-        rows.forEach(row => {
-          const text = row.textContent.toLowerCase();
-          if (text.includes(query)) {
-            row.style.display = '';
-            visibleRowsInCard++;
-            totalVisibleItems++;
-          } else {
-            row.style.display = 'none';
-          }
-        });
-
-        // Sembunyikan kartu jika tidak ada baris yang cocok
-        if (visibleRowsInCard > 0) {
-          card.style.display = '';
-          visibleCardsInSection++;
-        } else {
-          card.style.display = 'none';
-        }
-      } else {
-        // Sembunyikan kartu slider portofolio saat user sedang mengetik pencarian
-        card.style.display = query === '' ? '' : 'none';
-        if (query === '') visibleCardsInSection++;
-      }
-    });
-
-    // Sembunyikan judul section (misal: Guardian Tales) jika semua kartunya tersembunyi
-    section.style.display = visibleCardsInSection > 0 ? '' : 'none';
-  });
-
-  // Tampilkan kotak "Tidak ditemukan" jika hasil 0
-  if (totalVisibleItems === 0 && query !== '') {
-    searchKeywordEl.textContent = searchInput.value;
-    noResultsBox.style.display = 'block';
-  } else {
-    noResultsBox.style.display = 'none';
-  }
-}
-
-searchInput.addEventListener('input', filterServices);
-
-clearBtn.addEventListener('click', () => {
-  searchInput.value = '';
-  filterServices();
-  searchInput.focus();
-});
-
-  </script>
 </body>
 </html>
